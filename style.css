@@ -9,7 +9,7 @@
 
 .slides-card {
   display: grid;
-  grid-template-columns: minmax(0, 14rem) 1fr;
+  grid-template-columns: minmax(0, 8rem) 1fr;
   align-items: center;
   gap: 1.25rem;
   margin-top: 1.5rem;
