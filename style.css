@@ -7,6 +7,28 @@
   --line: #dde1e6;
 }
 
+.slides-card {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.slides-card:hover { border-color: var(--accent); }
+.slides-card img { border: 1px solid var(--line); border-radius: 4px; display: block; }
+.slides-label { display: flex; flex-direction: column; gap: 0.25rem; }
+.slides-label span { color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 36rem) {
+  .slides-card { grid-template-columns: 1fr; }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #12171d;
