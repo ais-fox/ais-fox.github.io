@@ -1,3 +1,5 @@
+/* ===== Colors ===== */
+
 :root {
   --bg: #f6f7f9;
   --surface: #ffffff;
@@ -5,94 +7,6 @@
   --muted: #5b6673;
   --accent: #2250c8;
   --line: #dde1e6;
-}
-
-.sidebar-info {
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-}
-.sidebar-info p { margin: 0 0 0.25rem; max-width: none; }
-
-.role { font-weight: 600; }
-
-.affiliation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  color: var(--muted);
-}
-.affiliation .icon { flex-shrink: 0; }
-
-.news-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-width: 42rem;
-}
-
-.news-list li {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.news-list time {
-  color: var(--muted);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.news-list p { margin: 0; }
-
-@media (max-width: 36rem) {
-  .news-list li { grid-template-columns: 1fr; gap: 0.1rem; }
-}
-
-.photo-grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-}
-
-.photo-grid figure { margin: 0; }
-
-.photo-grid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-}
-
-.photo-grid figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.slides-card {
-  display: grid;
-  grid-template-columns: minmax(0, 8rem) 1fr;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  text-decoration: none;
-}
-.slides-card:hover { border-color: var(--accent); }
-.slides-card img { border: 1px solid var(--line); border-radius: 4px; display: block; }
-.slides-label { display: flex; flex-direction: column; gap: 0.25rem; }
-.slides-label span { color: var(--muted); font-size: 0.95rem; }
-
-@media (max-width: 36rem) {
-  .slides-card { grid-template-columns: 1fr; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -106,6 +20,8 @@
   }
 }
 
+/* ===== Base ===== */
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -113,7 +29,6 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-
 
 body {
   margin: 0;
@@ -133,6 +48,8 @@ h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
 h2 { font-size: 1.8rem; }
 h3 { font-size: 1.2rem; }
 
+p { max-width: 40rem; }
+
 a { color: var(--accent); }
 a:focus-visible, .button:focus-visible {
   outline: 3px solid var(--accent);
@@ -151,6 +68,8 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
+
+/* ===== Sidebar ===== */
 
 .sidebar {
   position: sticky;
@@ -172,6 +91,23 @@ img { max-width: 100%; height: auto; }
   margin: 1rem 0 0.75rem;
 }
 
+.sidebar-info {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.sidebar-info p { margin: 0 0 0.25rem; max-width: none; }
+
+.role { font-weight: 600; }
+
+.affiliation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--muted);
+}
+.affiliation .icon { flex-shrink: 0; }
+
 .contact-list {
   list-style: none;
   padding: 1rem 0 0;
@@ -192,16 +128,7 @@ nav a:hover { color: var(--accent); }
 
 section { padding: 3rem 0; border-top: 1px solid var(--line); }
 
-.hero { padding: 3rem 0 3rem; border-top: none; }
-
-.lead {
-  font-size: 1.2rem;
-  color: var(--muted);
-  max-width: 36rem;
-  margin: 0;
-}
-
-p { max-width: 40rem; }
+.section-intro { margin: 0 0 1.5rem; color: var(--muted); }
 
 .button {
   display: inline-block;
@@ -212,6 +139,34 @@ p { max-width: 40rem; }
   text-decoration: none;
   font-weight: 600;
 }
+
+footer {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ===== Slides card ===== */
+
+.slides-card {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.slides-card:hover { border-color: var(--accent); }
+.slides-card img { border: 1px solid var(--line); border-radius: 4px; display: block; }
+.slides-label { display: flex; flex-direction: column; gap: 0.25rem; }
+.slides-label span { color: var(--muted); font-size: 0.95rem; }
 
 /* ===== Publications ===== */
 
@@ -239,7 +194,56 @@ p { max-width: 40rem; }
   white-space: nowrap;
 }
 
-/* ===== Projects ===== */
+/* ===== News ===== */
+
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 42rem;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.news-list time {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.news-list p { margin: 0; }
+
+/* ===== Photos ===== */
+
+.photo-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.photo-grid figure { margin: 0; }
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.photo-grid figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ===== Projects (only needed if you add a Projects section) ===== */
 
 .project-list {
   display: grid;
@@ -255,15 +259,7 @@ p { max-width: 40rem; }
 }
 .project p { margin: 0 0 0.75rem; color: var(--muted); }
 
-footer {
-  padding-top: 2rem;
-  padding-bottom: 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
-/* ===== Phones and narrow windows: stack the sidebar on top ===== */
+/* ===== Phones and narrow windows (kept last so they override the rules above) ===== */
 
 @media (max-width: 48rem) {
   .layout {
@@ -276,4 +272,9 @@ footer {
     border-bottom: 1px solid var(--line);
   }
   .headshot { width: 9rem; height: 9rem; }
+}
+
+@media (max-width: 36rem) {
+  .slides-card { grid-template-columns: 1fr; }
+  .news-list li { grid-template-columns: 1fr; gap: 0.1rem; }
 }
